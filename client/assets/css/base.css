@@ -1,0 +1,15 @@
+@import url("tokens.css");
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--mb-bg); color: var(--mb-text); font: 400 var(--mb-fs-base)/1.55 var(--mb-font); }
+h1, h2, h3 { color: var(--mb-green-900); line-height: 1.15; margin: 0 0 var(--mb-s-3); letter-spacing: -.02em; }
+p { margin: 0 0 var(--mb-s-3); color: var(--mb-text-soft); }
+a { color: var(--mb-green-700); }
+:focus-visible { outline: none; box-shadow: var(--mb-focus); border-radius: var(--mb-r-sm); }
+.mb-card { background: var(--mb-surface); border: 1px solid var(--mb-border); border-radius: var(--mb-r-lg); padding: var(--mb-s-5); box-shadow: var(--mb-shadow); }
+.mb-btn { display: inline-flex; align-items: center; gap: var(--mb-s-2); min-height: 44px; padding: 0 var(--mb-s-5);
+  border: 0; border-radius: var(--mb-r-md); font: 600 var(--mb-fs-base) var(--mb-font); cursor: pointer; }
+.mb-btn--gold { background: var(--mb-gold); color: var(--mb-gold-ink); }
+.mb-btn--soft { background: var(--mb-mint-100); color: var(--mb-green-700); }
+.mb-notice { background: var(--mb-warn-bg); color: var(--mb-warn-ink); border-radius: var(--mb-r-md); padding: var(--mb-s-4); font-size: var(--mb-fs-sm); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

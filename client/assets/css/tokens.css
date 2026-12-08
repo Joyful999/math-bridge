@@ -1,0 +1,35 @@
+/* MATHBRIDGE design tokens — from the brief palette and the reference screenshots. */
+:root {
+  /* brand */
+  --mb-green-900: #123F35;   /* hero card, headings */
+  --mb-green-700: #236B58;   /* icons, links, secondary buttons */
+  --mb-mint-100: #E9F2ED;    /* chips, soft buttons, logo tile */
+  --mb-bg: #F5F7F4;
+  --mb-surface: #FFFFFF;
+  --mb-gold: #E9BF63;        /* primary action */
+  --mb-gold-ink: #183D35;    /* text on gold (passes contrast) */
+  --mb-text: #183D35;
+  --mb-text-soft: #5F6F68;   /* darkened from #87948D so body copy meets 4.5:1 on white */
+  --mb-text-faint: #87948D;  /* decorative / large text only */
+  --mb-border: #E4EBE6;
+  --mb-warn-bg: #FBF5E6;
+  --mb-warn-ink: #8A6A2B;
+
+  /* subject panel tints seen in the learning library */
+  --mb-tint-green: #EAF3E7;  --mb-tint-green-ink: #3E7B5F;
+  --mb-tint-blue:  #EBF0FA;  --mb-tint-blue-ink:  #5F7DB5;
+  --mb-tint-sand:  #F8EFE0;  --mb-tint-sand-ink:  #A87B3A;
+  --mb-tint-lilac: #F0EBF5;  --mb-tint-lilac-ink: #7C63A0;
+
+  /* type */
+  --mb-font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mb-fs-xs: .75rem; --mb-fs-sm: .875rem; --mb-fs-base: 1rem;
+  --mb-fs-lg: 1.25rem; --mb-fs-xl: 1.75rem; --mb-fs-hero: clamp(2rem, 7vw, 3.25rem);
+
+  /* shape & space */
+  --mb-r-sm: 12px; --mb-r-md: 18px; --mb-r-lg: 28px; --mb-r-pill: 999px;
+  --mb-s-1: .25rem; --mb-s-2: .5rem; --mb-s-3: .75rem; --mb-s-4: 1rem;
+  --mb-s-5: 1.5rem; --mb-s-6: 2rem; --mb-s-7: 3rem;
+  --mb-shadow: 0 1px 2px rgba(18, 63, 53, .05), 0 4px 16px rgba(18, 63, 53, .04);
+  --mb-focus: 0 0 0 3px rgba(35, 107, 88, .35);
+}

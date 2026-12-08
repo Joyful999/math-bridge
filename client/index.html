@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MATHBRIDGE — Learn anywhere</title>
+  <meta name="theme-color" content="#123F35">
+  <link rel="stylesheet" href="assets/css/app.css">
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="/assets/icons/icon-192.png"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="MATHBRIDGE home">
+    <span class="brand__tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></svg></span>
+    <span class="brand__text"><strong>MATHBRIDGE</strong><small>LEARN ANYWHERE</small></span>
+  </a>
+  <div class="topbar__actions">
+    <span id="net" class="pill pill--online" role="status" aria-live="polite"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19.5" r=".8"/></svg><span id="net-label">Online</span></span>
+    <button class="btn-outline" id="open-auth" type="button">Login /<br>Register</button>
+    <button class="avatar" id="avatar" type="button" aria-label="Your account">MB</button>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav id="menu" class="menu" hidden aria-label="Main">
+  <a href="#pathways">Education pathways</a><a href="#library">Learning library</a>
+  <a href="#technical">Technical pathways</a><a href="#recommended">Recommended lessons</a><a href="register-school.html">Register your institution</a><a id="dash-link" href="/learner/dashboard.html" hidden>My dashboard</a><button id="install" class="menu__btn" type="button" hidden>Install the app</button><a href="/learner/downloads.html">My downloads</a><button id="logout" class="menu__btn" type="button" hidden>Log out</button>
+</nav>
+
+<main id="main" class="wrap">
+  <section class="greet">
+    <div>
+      <p class="eyebrow">Your learning space</p>
+      <h1 id="greeting">Good day, learner <span class="spark" aria-hidden="true">✦</span></h1>
+      <p class="lead">Small steps every day add up to big progress.</p>
+    </div>
+    <span class="shield" title="Learner data is protected" aria-label="Learner data is protected"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+  </section>
+
+  <section class="hero">
+    <span class="chip">Your next step</span>
+    <h2>Build confidence,<br>one lesson at a time.</h2>
+    <p>Explore age-appropriate learning resources from primary school through higher education. Learn at your pace, even when connectivity is limited.</p>
+    <a class="btn-gold" href="#library">Continue learning <span aria-hidden="true">›</span></a>
+  </section>
+
+  <section id="pathways" class="block">
+    <p class="eyebrow">Learning for every stage</p>
+    <h2 class="h-light">One learning bridge. Three education pathways.</h2>
+    <p class="lead">Age-appropriate content and support for learners as they progress through their education.</p>
+    <div class="grid grid--paths">
+      <article class="card path"><h3>Primary</h3><p>Primary 1 to 6: numeracy, literacy, science and computer basics.</p></article>
+      <article class="card path"><h3>Secondary</h3><p>JSS 1 to SSS 3: core subjects, revision and exam preparation.</p></article>
+      <article class="card path"><h3>Higher education</h3><p>Universities, polytechnics and colleges: maths, statistics and programming.</p></article>
+    </div>
+  </section>
+
+  <section id="technical" class="block">
+    <p class="eyebrow">Technical and vocational</p>
+    <h2 class="h-light">Skills pathways in development</h2>
+    <div id="categories" class="grid grid--cats" aria-live="polite"><p class="muted">Loading pathways…</p></div>
+    <p class="notice">These are proposed course categories, not currently available accredited courses. Course content, practical exercises and instructor review will be developed in stages.</p>
+  </section>
+
+  <section class="stats" aria-label="Your learning at a glance">
+    <div class="card stat"><span class="stat__icon tint-green">📖</span><b id="st-available">–</b><span>Available lessons</span></div>
+    <div class="card stat"><span class="stat__icon tint-blue">✓</span><b id="st-done">0</b><span>Lessons completed</span></div>
+    <div class="card stat"><span class="stat__icon tint-sand">◎</span><b id="st-progress">0%</b><span>Learning progress</span></div>
+  </section>
+
+  <section id="library" class="card lib">
+    <div class="lib__head">
+      <div><p class="eyebrow">Learning library</p><h2 class="h-light">Choose a lesson</h2></div>
+      <span id="lib-count" class="pill pill--count">– lessons</span>
+    </div>
+    <div id="lessons" aria-live="polite"><p class="muted">Loading lessons…</p></div>
+  </section>
+
+  <section id="recommended" class="card rec">
+    <div class="lib__head"><div><p class="eyebrow">Keep exploring</p><h2 class="h-light">Recommended lessons</h2></div><a class="viewall" href="#library">View all ›</a></div>
+    <ul id="rec-list" class="rec__list"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <strong>MATHBRIDGE</strong> · Learn anywhere
+  <p><a href="/connect.html">Connection check</a></p><p>Education should not be fragmented by school boundaries, disconnected platforms or unreliable internet access.</p>
+</footer>
+
+<div id="auth" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <div class="modal__panel">
+    <div class="modal__top">
+      <div class="brand"><span class="brand__tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></svg></span><span class="brand__text"><strong>MATHBRIDGE</strong><small>LEARN ANYWHERE</small></span></div>
+      <button class="close" id="auth-close" type="button" aria-label="Close">×</button>
+    </div>
+    <p class="eyebrow">Your learning journey starts here</p>
+    <h2 id="auth-title">Welcome back</h2>
+    <p class="lead" id="auth-sub">Log in to continue where you stopped.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-register" aria-selected="false" type="button">Register</button>
+      <button role="tab" id="tab-login" aria-selected="true" type="button">Login</button>
+    </div>
+    <form id="auth-form" novalidate>
+      <div id="reg-only" hidden>
+        <label>I am a
+          <select name="role"><option value="learner">Learner</option><option value="guardian">Parent or guardian</option></select>
+        </label>
+        <div class="row2">
+          <label>First name<input name="first_name" autocomplete="given-name"></label>
+          <label>Last name<input name="last_name" autocomplete="family-name"></label>
+        </div>
+        <div id="learner-only">
+          <label>Date of birth<input name="date_of_birth" type="date"></label>
+          <label>Educational level
+            <select name="level"><option value="">Choose your level</option><option value="primary">Primary</option><option value="secondary">Secondary</option><option value="tertiary">Tertiary</option></select>
+          </label>
+          <label>State<input name="state" autocomplete="address-level1" placeholder="e.g. Lagos"></label>
+          <label id="guardian-wrap" hidden>Parent or guardian email<input name="guardian_email" type="email" placeholder="parent@example.com"></label>
+        </div>
+      </div>
+      <label>Email address<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+      <label>Password<input name="password" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="8" required></label>
+      <button class="linkbtn" id="forgot" type="button">Forgot password?</button>
+      <p id="auth-msg" class="form-msg" role="alert" hidden></p>
+      <button class="btn-gold btn-block" id="auth-submit" type="submit">Login <span aria-hidden="true">›</span></button>
+    </form>
+  </div>
+</div>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

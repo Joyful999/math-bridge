@@ -1,0 +1,45 @@
+{
+  "name": "mathbridge-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MATHBRIDGE API (Stage 1: foundation)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node scripts/init-db.js",
+    "test": "node --test --test-concurrency=1 tests/",
+    "admin:create": "node scripts/create-super-admin.js",
+    "seed:lessons": "node scripts/seed-starter-lessons.js",
+    "db:migrate": "node scripts/migrate.js",
+    "build:sw": "node scripts/build-sw.js",
+    "maintenance": "node scripts/maintenance.js",
+    "docs:api": "node scripts/gen-api-docs.js",
+    "test:unit": "node --test tests/*.unit.test.js",
+    "test:integration": "node --test --test-concurrency=1 tests/*.integration.test.js",
+    "test:all": "node scripts/test-all.js",
+    "check": "node scripts/build-sw.js --check && node scripts/test-all.js",
+    "db:grants": "node scripts/print-grants.js",
+    "smoke": "node scripts/smoke.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.11.0",
+    "zod": "^4.6.7"
+  },
+  "optionalDependencies": {
+    "nodemailer": "^10.6.4"
+  }
+}

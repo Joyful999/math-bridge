@@ -1,0 +1,21 @@
+# systemd unit (copy to /etc/systemd/system/mathbridge.service). Not tested on your server.
+# Put secrets in /etc/mathbridge.env (chmod 600, owned by root): NODE_ENV=production, DB_*, JWT_ACCESS_SECRET, TRUST_PROXY=1, CLIENT_ORIGIN, SMTP_*.
+[Unit]
+Description=MATHBRIDGE API and web app
+After=network.target mysql.service
+
+[Service]
+User=mathbridge
+WorkingDirectory=/srv/mathbridge/server
+EnvironmentFile=/etc/mathbridge.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/srv/mathbridge/server/uploads
+
+[Install]
+WantedBy=multi-user.target

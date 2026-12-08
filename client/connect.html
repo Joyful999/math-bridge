@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connection check — MATHBRIDGE</title><link rel="stylesheet" href="/assets/css/app.css"><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="/assets/icons/icon-192.png"><meta name="theme-color" content="#123F35"></head>
+<body><div id="shell"></div><main class="wrap" style="max-width:760px"><p class="eyebrow">Setup</p><h1>Connection check</h1>
+<p class="lead">Checks that this page can talk to the MATHBRIDGE server and its database.</p>
+<div id="out" class="stack" aria-live="polite"><p class="muted">Checking…</p></div>
+<section class="card stack" style="margin-top:1rem"><h2 class="h-light">Server address</h2>
+<p class="muted">Leave this alone when one server provides both the pages and the API (the normal setup). Change it only if the pages are served by something else, for example VS Code Live Server or XAMPP Apache.</p>
+<form id="f" novalidate><label>API address<input id="base" name="base" placeholder="/api/v1" autocomplete="off"></label><p id="msg" class="form-msg" role="status" hidden></p>
+<div class="nav-row"><button class="btn-gold" type="submit">Save and re-check</button><button class="btn-soft" id="reset" type="button">Use the same server (default)</button></div></form></section></main>
+<script type="module" src="/assets/js/pages/connect.js"></script></body></html>

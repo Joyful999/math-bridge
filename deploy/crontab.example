@@ -1,0 +1,7 @@
+# crontab for the mathbridge user (crontab -e). Adjust paths. Not tested on your server.
+# Daily housekeeping: expire old requests, remove dead tokens. It never touches audit logs.
+15 3 * * *  cd /srv/mathbridge/server && /usr/bin/env set -a && . /etc/mathbridge.env && /usr/bin/npm run --silent maintenance >> /var/log/mathbridge-maintenance.log 2>&1
+# Nightly database backup, kept 14 days. COPY BACKUPS OFF THE SERVER (and test a restore) or they are not backups.
+30 2 * * *  mysqldump --single-transaction --routines -u mathbridge_backup -p"$BACKUP_DB_PASSWORD" mathbridge | gzip > /var/backups/mathbridge/db-$(date +\%F).sql.gz && find /var/backups/mathbridge -name 'db-*.sql.gz' -mtime +14 -delete
+# Uploaded verification documents live on disk, so back them up too.
+45 2 * * *  tar -czf /var/backups/mathbridge/uploads-$(date +\%F).tar.gz -C /srv/mathbridge/server uploads && find /var/backups/mathbridge -name 'uploads-*.tar.gz' -mtime +14 -delete
